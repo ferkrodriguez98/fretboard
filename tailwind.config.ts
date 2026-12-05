@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 // all in fixtures is set to tailwind v3 as interims solutions
 
@@ -93,6 +94,10 @@ const config: Config = {
   		}
   	}
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // Pantallas con lugar para mostrar todos los controles (no celulares acostados)
+    plugin(({ addVariant }) => addVariant("wide", "@media (min-width: 640px) and (min-height: 620px)")),
+  ],
 };
 export default config;

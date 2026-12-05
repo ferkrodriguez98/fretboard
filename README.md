@@ -33,9 +33,13 @@ Includes 30+ scales: Greek modes, pentatonic, blues, jazz, exotic scales (Hungar
 ## Technical Details
 
 - Built with Next.js, TypeScript, and Tailwind CSS
-- Web Audio API for sound synthesis
-- Responsive viewport handling for mobile devices
-- Automatic rotation and scaling for mobile landscape view
+- `lib/engine.ts`: lookahead scheduler on the AudioContext clock. Notes, metronome clicks and the
+  on-screen highlight all come from the same clock, so they can't drift apart. Changing key, scale,
+  range or subdivision mid-playback takes effect on the next beat without restarting the metronome.
+- Plucked-string synthesis (Karplus-Strong) with a different voice per instrument family
+- `lib/music.ts`: tunings, scales and practice sequences (MIDI based)
+- `components/Fretboard.tsx`: SVG fretboard, horizontal on wide screens and vertical on phones
+- Settings persist in localStorage; Space toggles playback
 
 ## Installation
 
